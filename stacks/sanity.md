@@ -10,6 +10,13 @@ Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md
 
 ## Dev Principles
 
+### Studio version
+
+- Studio v7 needs Node.js 22.21 or later (locally, in CI, and in the Studio's Vercel project), `react` / `react-dom` 19.3.1 or later, and `styled-components` 6.7.0 or later. Set `"engines": { "node": ">=22.21" }` in `studio/package.json`.
+- Upgrading from v6: follow [Studio v6 to v7](https://www.sanity.io/docs/help/v6-to-v7). Check plugin peer dependencies first ([Are we v7 yet](https://are-we-v7-yet.sanity.dev)), then run `npx sanity@latest codemod studio-v7` (`--dry` first) or the `sanity-studio-v7-migration` agent skill. From v5 or older, go to v6 first.
+- After upgrading, redeploy the Studio and run `sanity deploy --external` again.
+- `/desk` URLs no longer redirect to `/structure`, and the codemod does not change them. "Open in Studio" links, docs, and editor bookmarks use `/structure`.
+
 ### Studio hosting
 
 - Studio is its own package in `studio/` in the same git repo as the site. Do not create a studio with **+ Add studio** in Sanity Manage, and do not host the CMS on the public site domain.
@@ -65,6 +72,8 @@ Repeat after schema changes so Dashboard and Media Library stay in sync. `studio
 - [ ] Shared modules name the pages they appear on (`defineLocations`)
 - [ ] Singletons are registered in `document.singletons` and cannot be duplicated or deleted
 - [ ] Non-admins do not see Vision or Releases
+- [ ] Studio build runs on Node.js 22.21+ (local, CI, Vercel)
+- [ ] No `/desk` links left (frontend, docs, bookmarks); Studio links use `/structure`
 - [ ] Content backup agreed (e.g. scheduled `sanity dataset export`)
 
 ## Resources

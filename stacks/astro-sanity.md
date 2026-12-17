@@ -41,7 +41,7 @@ Frontend data lives in `src/lib/sanity/`:
 | `queries.ts` | `defineQuery` strings + one fetcher per query |
 | `load-query.ts` | Perspective, stega, source map, token |
 | `draft-mode.ts` | Read the preview cookie |
-| `image.ts` | `@sanity/image-url` helpers |
+| `image.ts` | `@sanity/image-url` helpers, only for raw URLs (OG images, CSS backgrounds) |
 | `clean.ts` | `stegaClean` for hrefs, ids, comparisons |
 | `index.ts` | Public exports |
 
@@ -119,9 +119,11 @@ Load `@sanity/visual-editing` only when the preview cookie is present.
 
 ### Images
 
-- Build URLs with `@sanity/image-url` and `.auto("format")`. One image component for CMS images.
-- Allow `cdn.sanity.io` in the Astro image config.
-- Project image fields (hotspot, crop, asset metadata: lqip, dimensions). Alt comes from the asset; see [sanity.md](sanity.md#images).
+- CMS images render through [`<SanityImage>`](https://github.com/sanity-io/sanity-astro/tree/main/packages/sanity-astro#presenting-images) from `@sanity/astro/image`, wrapped in one project image component. It applies the Studio crop, crops around the hotspot when the aspect ratio changes, sets `object-position` from the hotspot, infers missing `width` / `height` without a request, and accepts stega-encoded values.
+- Register `image: { service: sanityImageService() }` in `astro.config.mjs`. It hands `cdn.sanity.io` URLs to the Sanity CDN and leaves other images to Astro's default service.
+- Pass the whole image field as `src`. Project `crop`, `hotspot`, and `asset->{ url, altText, metadata { lqip } }`; then `placeholder="blur"` uses the LQIP.
+- Alt comes from the asset (`asset->altText`); see [sanity.md](sanity.md#images). `<SanityImage>` does not read it for you, so the project component passes it as `alt`.
+- Use `@sanity/image-url` with `.auto("format")` only where you need a raw URL (OG images, CSS backgrounds).
 
 ### Links
 
@@ -146,5 +148,6 @@ Link fields resolve to a string `href` in GROQ (see [sanity.md](sanity.md#conten
 - [ ] Enable and disable both work from the hosted Studio (partitioned cookie cleared)
 - [ ] Studio can frame the site (`frame-ancestors`); draft HTML is not CDN-cached
 - [ ] Click-to-edit overlays land on the right field, including repeated images
+- [ ] CMS images use `<SanityImage>`; crop and hotspot match the Studio
 - [ ] Links, ids, titles, and meta are stega-clean
 - [ ] `<ClientRouter />` is off while preview is on

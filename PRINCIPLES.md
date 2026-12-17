@@ -49,6 +49,7 @@ Every stack file starts with a **Verified against** line. Before applying it, ru
 - Open the host the process bound to. Printed URL or `--host 127.0.0.1` → `http://127.0.0.1:<port>/`; otherwise `http://localhost:<port>/`. A response on `localhost:<port>` is not proof *this* project is already served: match cwd/command, then reuse that URL.
 - If the default port belongs to a *different* project, do not kill that server. Use the next free port, or the URL this project's already-running server printed.
 - Start `dev` only when nothing is serving this project.
+- Use the framework's own check when it has one: Astro 7+ has `astro dev status` (see [astro.md](stacks/astro.md#local-preview)).
 
 ### Markup / layout
 

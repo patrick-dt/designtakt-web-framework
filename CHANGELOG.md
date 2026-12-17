@@ -4,6 +4,12 @@ Every merged PR, newest first, grouped by merge date. Projects note the date the
 
 ## 2026-12-17
 
+### #7 SanityImage, Astro background dev server, Studio v7
+
+- **Astro + Sanity:** CMS images render through `<SanityImage>` from `@sanity/astro/image` (4.1+) with `sanityImageService()` registered; it handles crop, hotspot, dimensions, LQIP, and stega. `@sanity/image-url` is only for raw URLs (OG images, CSS backgrounds). Alt still comes from the asset.
+- **Astro:** new Local preview section. Astro 7 runs `astro dev` in the background for coding agents (`.astro/dev.json` lock file); run `astro dev status` before starting anything. PRINCIPLES links to it.
+- **Sanity:** Studio v7 requirements (Node.js 22.21+, React 19.3.1+, styled-components 6.7.0+), upgrade path via codemod or agent skill, and `/desk` links that no longer redirect. Two new checklist items.
+
 ### #6 Audit fixes: structure, versions, changelog
 
 - **Versions:** every stack file and PRINCIPLES.md start with a **Verified against** line (package versions + check date). New [version check](README.md#version-check) in the README: compare with the installed versions before applying a file.
