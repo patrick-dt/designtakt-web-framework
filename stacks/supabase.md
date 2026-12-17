@@ -2,7 +2,7 @@
 
 Checklist for projects using Supabase for auth, database, or storage.
 
-Shared rules and checklist: [PRINCIPLES.md](../PRINCIPLES.md).
+Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md).
 
 ---
 

@@ -2,7 +2,7 @@
 
 Stack addendum for Astro projects with Supabase auth, database, or storage.
 
-Shared rules and checklist: [PRINCIPLES.md](../PRINCIPLES.md). Walk **All projects** → **Supabase** → **Astro**.
+Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md). Walk **All projects** → **Supabase** → **Astro**.
 
 Astro-specific rules + checklist: [astro.md](astro.md).
 Supabase checklist: [supabase.md](supabase.md).
