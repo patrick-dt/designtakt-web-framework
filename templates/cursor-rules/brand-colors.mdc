@@ -1,0 +1,29 @@
+---
+description: Use only defined brand colors. Never invent or approximate hex values.
+alwaysApply: true
+---
+
+# Brand colors
+
+Never invent, approximate, or "close enough" colors. Use only values defined in the project's brand tokens (CSS variables, Tailwind theme, or equivalent).
+
+- Copy hex / rgb / hsl **exactly** from the brand source. Do not round, tweak, darken, lighten, or pick a lookalike.
+- A near-match (`#1A1A1A` vs `#111111`) is off-brand even if it looks the same at a glance.
+- In components, reference tokens (`var(--color-*)`, theme utilities). Raw color literals belong only in the token definition file, copied verbatim from brand.
+- If the palette has no token for what you need, stop and ask. Do not invent a new hex, opacity stack, or "similar" shade.
+
+```css
+/* ❌ invented near-match */
+.button { background: #0f172a; }
+
+/* ✅ defined token */
+.button { background: var(--color-brand); }
+```
+
+```html
+<!-- ❌ arbitrary hex -->
+<div class="bg-[#1e3a5f]">
+
+<!-- ✅ theme color -->
+<div class="bg-brand">
+```

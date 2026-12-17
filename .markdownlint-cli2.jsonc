@@ -9,5 +9,6 @@
     "MD060": false
   },
   "globs": ["**/*.md"],
-  "ignores": ["node_modules", ".cursor"]
+  // CLAUDE.md is a one-line import of AGENTS.md, not a document.
+  "ignores": ["node_modules", ".cursor", "CLAUDE.md"]
 }
