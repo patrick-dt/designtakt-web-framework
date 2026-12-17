@@ -10,6 +10,15 @@ Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md
 
 ## Dev Principles
 
+### Local preview
+
+- Before starting anything, run `npx astro dev status`. It shows the URL, PID, and uptime of this project's background server (from `.astro/dev.json`). If one is running, use that URL.
+- On macOS and Linux, `astro dev` runs in the background automatically when it detects a coding agent, and the lock file stops a second server. Elsewhere, agents start it with `astro dev --background`.
+- `astro dev logs` shows a background server's output. `astro dev stop` ends it; only stop a server when the user asks.
+- The general [Local preview](../PRINCIPLES.md#local-preview) rules still apply (ports, IPv4 vs IPv6, never kill another project's server).
+
+### Build
+
 - Reusable [`.astro` components](https://docs.astro.build/en/basics/astro-components/) for repeated patterns (buttons, sections, cards).
 - Use Astro [`<Image>`](https://docs.astro.build/en/guides/images/) for local / optimized images.
 - Prefer static where possible; add client JS only when needed ([`client:*` directives](https://docs.astro.build/en/reference/directives-reference/#client-directives)).
