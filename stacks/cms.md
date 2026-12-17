@@ -2,7 +2,7 @@
 
 Checklist for any project with a content backend.
 
-Shared rules and checklist: [PRINCIPLES.md](../PRINCIPLES.md).
+Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md).
 
 ---
 

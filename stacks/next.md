@@ -2,7 +2,7 @@
 
 Checklist for Next.js projects.
 
-Shared rules and checklist: [PRINCIPLES.md](../PRINCIPLES.md).
+Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md).
 
 ---
 

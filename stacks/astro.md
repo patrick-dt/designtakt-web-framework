@@ -2,7 +2,7 @@
 
 Stack addendum for Astro-only projects (no CMS).
 
-Shared rules and checklist: [PRINCIPLES.md](../PRINCIPLES.md). Walk **All projects** → **Astro**.
+Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md). Walk **All projects** → **Astro**.
 
 ---
 

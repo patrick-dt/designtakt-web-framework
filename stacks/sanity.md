@@ -2,7 +2,7 @@
 
 Checklist for projects using Sanity Studio or Sanity content.
 
-Shared rules and checklist: [PRINCIPLES.md](../PRINCIPLES.md). Also walk [CMS checklist](cms.md).
+Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md). Also walk [CMS checklist](cms.md).
 
 ---
 
