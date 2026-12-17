@@ -2,7 +2,7 @@
 
 Checklist for projects using Sanity Studio or Sanity content.
 
-Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md). Also walk [CMS checklist](cms.md).
+Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md).
 
 ---
 
@@ -63,6 +63,8 @@ Repeat after schema changes so Dashboard and Media Library stay in sync. `studio
 - [ ] Published vs draft content verified on production
 - [ ] `sanity-plugin-media` installed; image fields have no document-level `alt`
 - [ ] Image alt is stored on the asset and blocks publish when missing
+- [ ] Orderable lists: Studio order matches frontend sort; filtered / hidden items stay off the site
+- [ ] Shared modules name the pages they appear on (`defineLocations`)
 - [ ] Singletons cannot be duplicated or deleted from the desk
 - [ ] Non-admins do not see Vision or Releases
 

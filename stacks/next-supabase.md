@@ -31,4 +31,4 @@ Supabase checklist: [supabase.md](supabase.md).
 - [Storage](https://supabase.com/docs/guides/storage): use signed URLs for private assets; CDN/public URLs only when intentionally public.
 - Realtime subscriptions cleaned up on unmount (if used).
 
-If a project also uses Sanity, walk **CMS** → **Sanity** sections too; stacks are composable.
+If a project also uses Sanity, walk the **Sanity** section too; stacks are composable.

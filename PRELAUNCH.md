@@ -55,6 +55,9 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] Heading hierarchy matches outline
 - [ ] Canonical URLs
 - [ ] `robots.txt` + sitemap
+- [ ] No placeholder, draft, or test pages in the sitemap or index
+- [ ] Client asked for live and past campaign URLs (Google / Meta / LinkedIn Ads, newsletters, QR codes / print, partner links)
+- [ ] Top landing pages from analytics / Search Console covered by redirects
 - [ ] 301 redirects (Excel)
   - [ ] UTMs not passed through redirects
   - [ ] Google Ads redirects checked
@@ -120,6 +123,7 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 ### Handoff
 
 - [ ] Webflow only: code fully embedded, or sandbox handed over
+- [ ] CMS only: handoff doc for editors
 - [ ] Client credentials / access documented
 
 Stack-specific checklists live in the stack addendum files.
