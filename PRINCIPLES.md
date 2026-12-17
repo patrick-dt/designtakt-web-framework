@@ -1,28 +1,36 @@
 # Web Principles
 
-Single source of truth for shared build rules. Pre-launch checklist: [PRELAUNCH.md](PRELAUNCH.md).
+Single source of truth for shared build rules.
+
+> **Verified against:** `tailwindcss@4.3`, `gsap@3.15`, checked 2026-12-17. Project on a newer major? Run the [version check](README.md#version-check) first.
+
+Pre-launch checklist: [PRELAUNCH.md](PRELAUNCH.md).
 
 1. Follow **Dev Principles** while building.
-2. Open your **stack addendum** for framework- and CMS-specific rules.
+2. Read the [stack files](#stack-addenda) for your stack.
 3. Before launch, walk [PRELAUNCH.md](PRELAUNCH.md) (**All projects**), then only the checklist sections that match your stack.
 
 ---
 
 ## Stack addenda
 
-| Stack | Addendum | Checklists to walk |
-|-------|----------|-------------------|
-| Astro only | [stacks/astro.md](stacks/astro.md) | [All projects](PRELAUNCH.md) → [Astro](stacks/astro.md) |
-| Astro + Sanity | [stacks/astro-sanity.md](stacks/astro-sanity.md) | [All projects](PRELAUNCH.md) → [Sanity](stacks/sanity.md) → [Astro](stacks/astro.md) |
-| Astro + Supabase | [stacks/astro-supabase.md](stacks/astro-supabase.md) | [All projects](PRELAUNCH.md) → [Supabase](stacks/supabase.md) → [Astro](stacks/astro.md) |
-| Next.js + Supabase | [stacks/next-supabase.md](stacks/next-supabase.md) | [All projects](PRELAUNCH.md) → [Supabase](stacks/supabase.md) → [Next.js](stacks/next.md) |
+Base files (`astro`, `next`, `sanity`, `supabase`) hold the rules and checklist for one technology. Combination files hold only what a pair adds, so read the base files too.
+
+| Stack | Read | Checklists to walk |
+|-------|------|-------------------|
+| Astro only | [astro.md](stacks/astro.md) | [All projects](PRELAUNCH.md) → [Astro](stacks/astro.md#checklist) |
+| Astro + Sanity | [astro.md](stacks/astro.md), [sanity.md](stacks/sanity.md), [astro-sanity.md](stacks/astro-sanity.md) | [All projects](PRELAUNCH.md) → [Sanity](stacks/sanity.md#checklist) → [Astro](stacks/astro.md#checklist) → [Astro + Sanity](stacks/astro-sanity.md#checklist) |
+| Astro + Supabase | [astro.md](stacks/astro.md), [supabase.md](stacks/supabase.md), [astro-supabase.md](stacks/astro-supabase.md) | [All projects](PRELAUNCH.md) → [Supabase](stacks/supabase.md#checklist) → [Astro](stacks/astro.md#checklist) → [Astro + Supabase](stacks/astro-supabase.md#checklist) |
+| Next.js + Supabase | [next.md](stacks/next.md), [supabase.md](stacks/supabase.md), [next-supabase.md](stacks/next-supabase.md) | [All projects](PRELAUNCH.md) → [Supabase](stacks/supabase.md#checklist) → [Next.js](stacks/next.md#checklist) → [Next.js + Supabase](stacks/next-supabase.md#checklist) |
+
+Every stack file starts with a **Verified against** line. Before applying it, run the [version check](README.md#version-check).
 
 ---
 
 ## Dev Principles
 
 - Fluid sizing. Prefer relative units over fixed.
-- Size in `rem`. Never absolute `px` (borders/outlines ok).
+- Size in `rem`. Write no `px` values except borders and outlines. Thresholds given in `px` below (hit targets, input font size, breakpoints) are minimums to check, not values to write.
 - A11y: semantic HTML, contrast, [`focus-visible`](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible).
 - One `h1` per page; heading order without skips.
 - Interactive elements: keyboard reachable + visible focus.
@@ -38,7 +46,7 @@ Single source of truth for shared build rules. Pre-launch checklist: [PRELAUNCH.
 - Before starting anything, check existing terminals and open the URL already serving this project.
 - Defaults (unless the project overrides them): Astro [`http://localhost:4321/`](http://localhost:4321/), Next.js [`http://localhost:3000/`](http://localhost:3000/), Sanity Studio [`http://localhost:3333/`](http://localhost:3333/).
 - Same port can be two processes: `localhost` often binds IPv6 (`::1`), `--host 127.0.0.1` binds IPv4. They are not the same server. Don't treat two `:4321` listeners as duplicates; don't kill one to "clean up."
-- Open the host the process bound to. Printed URL or `--host 127.0.0.1` → `http://127.0.0.1:<port>/`; otherwise `http://localhost:<port>/`. A response on `localhost:<port>` is not proof *this* project is already served — match cwd/command, then reuse that URL.
+- Open the host the process bound to. Printed URL or `--host 127.0.0.1` → `http://127.0.0.1:<port>/`; otherwise `http://localhost:<port>/`. A response on `localhost:<port>` is not proof *this* project is already served: match cwd/command, then reuse that URL.
 - If the default port belongs to a *different* project, do not kill that server. Use the next free port, or the URL this project's already-running server printed.
 - Start `dev` only when nothing is serving this project.
 
@@ -70,11 +78,11 @@ Single source of truth for shared build rules. Pre-launch checklist: [PRELAUNCH.
 ### CSS / Tailwind
 
 - Utility-first ([Tailwind](https://tailwindcss.com/docs)). Custom CSS only when utilities can't.
-- Colors via design tokens / CSS vars (e.g. `--color-*`). No raw hex in components. Never invent or approximate colors: use only defined brand values, copied exactly. A lookalike hex (`#1A1A1A` vs `#111111`) is off-brand. If a needed color is missing from the palette, ask — do not invent a close shade.
+- Colors via design tokens / CSS vars (e.g. `--color-*`). No raw hex in components. Never invent or approximate colors: use only defined brand values, copied exactly. A lookalike hex (`#1A1A1A` vs `#111111`) is off-brand. If a needed color is missing from the palette, ask. Do not invent a close shade.
 - Spacing via scale / tokens; no magic numbers.
 - Typography via project `text-*` / type scale. No ad-hoc font sizes.
 - Fonts: load once (e.g. `@font-face`); use designated font utilities only.
-- Breakpoints: `md:` (768px), `lg:` (1024px) unless project defines otherwise.
+- Breakpoints: Tailwind defaults `md:` (`48rem`, 768px), `lg:` (`64rem`, 1024px) unless the project defines otherwise.
 - Pair `:hover` with `:focus-visible` on interactive elements.
 - Avoid `!important` unless overriding third-party.
 - Keep class lists readable; extract repeated patterns into components.

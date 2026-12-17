@@ -14,16 +14,18 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 
 - [ ] Cookies / consent banner
 - [ ] Imprint
-  - [ ] Link with UTM, e.g. `?utm_source=ClientName&utm_medium=referral&utm_campaign=imprint`
+  - [ ] Agency credit link carries UTM, e.g. `?utm_source=ClientName&utm_medium=referral&utm_campaign=imprint`
 - [ ] Privacy policy
 - [ ] 404 page
+- [ ] Web fonts self-hosted (no Google Fonts CDN; GDPR)
+- [ ] [BFSG / European Accessibility Act](https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Produkte-und-Dienstleistungen/Barrierefreiheitsstaerkungsgesetz/barrierefreiheitsstaerkungsgesetz_node.html) scope checked; if in scope (B2C e-commerce or services, not a micro-enterprise): WCAG 2.1 AA met and accessibility statement published
 
 ### Content & Assets
 
 - [ ] No placeholder / lorem / dummy links
 - [ ] No em dashes in user-facing copy
 - [ ] Final logos, images, copy, contact details
-- [ ] Favicon (+ apple-touch if needed) - in light and dark mode
+- [ ] Favicon (+ apple-touch if needed), checked in light and dark mode
 - [ ] Empty, error, and sparse states designed (not just happy path)
 - [ ] Page `<title>` matches current page context
 - [ ] [`theme-color`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta/name/theme-color) meta matches page background (mobile browser chrome)
@@ -40,7 +42,7 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] Paste works in all inputs (incl. OTP / codes)
 - [ ] [`autocomplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) + meaningful `name` where autofill applies
 - [ ] Submit: button disabled in-flight; original label still visible
-- [ ] Labels + a11y (focus, keyboard)
+- [ ] Notification mails pass SPF, DKIM, and DMARC for the sender domain (not landing in spam)
 - [ ] Tested on mobile
 
 ### SEO
@@ -52,13 +54,13 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] [Schema.org](https://schema.org/)
 - [ ] Semantic tags (nav, main, section, heading, footer)
 - [ ] Landmark wraps the shared site-wide container (full-bleed only when intended)
-- [ ] Heading hierarchy matches outline
+- [ ] `<html lang>` matches the page language; multilingual sites have `hreflang` (incl. `x-default`)
 - [ ] Canonical URLs
 - [ ] `robots.txt` + sitemap
 - [ ] No placeholder, draft, or test pages in the sitemap or index
 - [ ] Client asked for live and past campaign URLs (Google / Meta / LinkedIn Ads, newsletters, QR codes / print, partner links)
 - [ ] Top landing pages from analytics / Search Console covered by redirects
-- [ ] 301 redirects (Excel)
+- [ ] 301 redirect map (old URL → new URL) documented and shared with the client
   - [ ] UTMs not passed through redirects
   - [ ] Google Ads redirects checked
   - [ ] No redirect chains
@@ -98,10 +100,17 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] Correct production domain (www vs non-www)
 - [ ] No staging URLs; no leftover `noindex`
 - [ ] Forms hit production endpoint (not test)
+- [ ] Production env vars and secrets set on the host
+
+### Security & operations
+
+- [ ] Security headers: HSTS, `X-Content-Type-Options`, `Referrer-Policy`, CSP (at least `frame-ancestors`)
+- [ ] Uptime and error monitoring set up (agreed tool)
+- [ ] Backup and restore plan for content and data agreed with the client
 
 ### A11y
 
-- [ ] Heading hierarchy
+- [ ] Heading hierarchy matches the outline; no skipped levels
 - [ ] Skip link or equivalent landmark nav
 - [ ] Contrast check on key text / CTAs
 - [ ] Keyboard-only walkthrough of main flows (nav, forms, modals)
@@ -122,8 +131,8 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 
 ### Handoff
 
-- [ ] Webflow only: code fully embedded, or sandbox handed over
+- [ ] Third-party embeds fully wired, or sandbox handed over
 - [ ] CMS only: handoff doc for editors
 - [ ] Client credentials / access documented
 
-Stack-specific checklists live in the stack addendum files.
+Stack-specific checklists live in the stack files; see [Stack addenda](PRINCIPLES.md#stack-addenda) for which ones to walk.

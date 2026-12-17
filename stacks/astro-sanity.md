@@ -1,11 +1,10 @@
 # Astro + Sanity
 
-Stack addendum for content-driven Astro sites with Sanity Studio.
+Only what the combination adds: content-driven Astro sites with Sanity Studio and visual editing. Read [astro.md](astro.md) and [sanity.md](sanity.md) first; their rules and checklists apply too.
 
-Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md). Walk **All projects** → **Sanity** → **Astro**.
+> **Verified against:** `@sanity/astro@4.1`, `@sanity/visual-editing@6.2`, `@sanity/preview-url-secret@4.1`, `@sanity/image-url@2.2`, plus the versions in [astro.md](astro.md) and [sanity.md](sanity.md), checked 2026-12-17. Project on a newer major? Run the [version check](../README.md#version-check) first.
 
-Astro-specific rules + checklist: [astro.md](astro.md).
-Sanity checklist: [sanity.md](sanity.md).
+Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md).
 
 ---
 
@@ -14,19 +13,23 @@ Sanity checklist: [sanity.md](sanity.md).
 ### Runtime
 
 - Visual editing needs a server runtime. Set Astro `output: "server"` and an adapter. A static export cannot set the draft cookie.
-- Two local processes: the site at [`http://localhost:4321/`](http://localhost:4321/) and Studio at [`http://localhost:3333/`](http://localhost:3333/). See [Local preview](../PRINCIPLES.md#local-preview).
+- Two local processes: the site and Studio, each on its default port. See [Local preview](../PRINCIPLES.md#local-preview).
 - `useCdn: false` on the server client when a token or drafts are involved. The CDN does not apply tokens.
 
 ### Env
 
 - `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET` may be public.
-- `SANITY_API_READ_TOKEN` is a **Viewer** token. Server only. Never prefix it with `PUBLIC_`.
-- Create it with `npx sanity tokens create "<name>" --role=viewer --yes` from `studio/`.
+- `SANITY_API_READ_TOKEN` is the preview token with role `viewer` (reads drafts and release versions). Server only. Never prefix it with `PUBLIC_`. Create it from `studio/`:
+
+```sh
+npx sanity tokens create "Preview" --role=viewer --yes
+```
+
 - `PUBLIC_SANITY_STUDIO_URL` is the Studio origin used by stega (click-to-edit). Local default `http://localhost:3333`.
 - Studio preview origin override: `SANITY_STUDIO_PREVIEW_URL` in the Studio project (local default `http://localhost:4321`).
 - Document every key in `.env.example`. Never commit `.env`.
 
-Verify anonymous published reads. If a document type is missing for anonymous clients, pass the Viewer token on the server for published queries too. Still never send that token to the browser.
+Verify anonymous published reads. If they fail (private dataset, or a type missing for anonymous clients), create a separate server-only token with `--role=viewer-published` (e.g. `SANITY_API_PUBLISHED_TOKEN`) for normal visits. Never use the drafts-capable preview token outside preview, and never send either token to the browser.
 
 ### Code layout
 
@@ -46,23 +49,24 @@ Pages stay thin. Every fetcher takes `{ perspectiveCookie }` from `getDraftModeP
 
 ### TypeGen
 
-Configure typegen in `studio/sanity.cli.ts` so Studio generates frontend types:
+Configure [TypeGen](https://www.sanity.io/docs/apis-and-sdks/sanity-typegen) in `studio/sanity.cli.ts` so Studio generates frontend types:
 
-- `generates`: `../src/lib/sanity/sanity.types.ts`
-- `path`: `../src/**/*.{ts,tsx}` (where `defineQuery` lives)
-- `overloadClientMethods: false` when a custom `loadQuery` is used
+- `schemaExtraction.enabled: true` and `typegen.enabled: true`: `sanity dev` and `sanity build` regenerate both files automatically
+- `typegen.generates`: `../src/lib/sanity/sanity.types.ts`
+- `typegen.path`: `../src/**/*.{ts,tsx,astro}` (TypeGen reads queries in `.astro` files too)
+- `typegen.overloadClientMethods: false` when a custom `loadQuery` is used
 
-After a schema or GROQ change:
+When Studio is not running (e.g. you only edited a query), regenerate by hand from `studio/`:
 
 ```sh
-cd studio && npm run schema:extract && npm run typegen
+npx sanity schema extract --force && npx sanity typegen generate
 ```
 
-Do not hand-edit `sanity.types.ts` or `schema.json`.
+Commit `schema.json` and `sanity.types.ts`; never hand-edit them. On a merge conflict, take either side and regenerate.
 
-Queries use `defineQuery` from `groq`. Shared projections are string constants interpolated into those queries.
+Queries use `defineQuery` from `groq`, each assigned to a uniquely named variable. Shared projections are string constants interpolated into those queries.
 
-TypeGen inlines object properties. It does not inline functions. If one projection is reused with different field prefixes (`href`, `ctaHref`), precompute each variant as a const object property. Do not call a function inside the query string.
+TypeGen reads source without running it. It follows constants, object properties (incl. `as const`), imports, and arrow functions called with literal arguments. It cannot follow ternaries, `+` concatenation, block-body functions, or calls with variable arguments. For projection variants with different field prefixes (`href`, `ctaHref`), use a const object property or an arrow function called with a literal. Values only known at runtime go in GROQ parameters (`$type`).
 
 Fetcher return types come from the generated `*QueryResult` types. No `any`.
 
@@ -90,8 +94,8 @@ Disable route must expire **both** cookies: the partitioned one and the unpartit
 
 `loadQuery`:
 
-- No preview cookie → `perspective: "published"`, no stega, no source map, no token (unless anonymous reads are broken; see Env).
-- Preview cookie → perspective from the cookie, `stega: true`, `resultSourceMap: "withKeyArraySelector"`, token required. Throw if the token is missing.
+- No preview cookie → `perspective: "published"`, no stega, no source map, no token (or the `viewer-published` token when anonymous reads fail; see Env).
+- Preview cookie → perspective from the cookie, `stega: true`, `resultSourceMap: "withKeyArraySelector"`, preview token required. Throw if the token is missing.
 
 ### Stega
 
@@ -117,19 +121,15 @@ Load `@sanity/visual-editing` only when the preview cookie is present.
 
 - Build URLs with `@sanity/image-url` and `.auto("format")`. One image component for CMS images.
 - Allow `cdn.sanity.io` in the Astro image config.
-- Project image fields (hotspot, crop, asset metadata: lqip, dimensions). Alt comes from the asset; see [sanity.md](sanity.md).
+- Project image fields (hotspot, crop, asset metadata: lqip, dimensions). Alt comes from the asset; see [sanity.md](sanity.md#images).
 
 ### Links
 
-Internal vs external links are a `pageLink` object in the schema. GROQ resolves them to a string `href`. Components receive a URL, not a reference. Portable Text link marks use the same projection.
-
-### Sharp
-
-If `astro:assets` fails to load Sharp's native bindings, externalize `sharp` in Vite (`ssr.external` and `optimizeDeps.exclude`) for the server environments. Do not bundle it.
+Link fields resolve to a string `href` in GROQ (see [sanity.md](sanity.md#content-model)). Portable Text link marks use the same projection.
 
 ### Resources
 
-- [`@sanity/astro`](https://www.sanity.io/plugins/sanity-astro)
+- [`@sanity/astro`](https://www.sanity.io/plugins/sanity-astro): official Astro integration
 - [`@sanity/preview-url-secret`](https://github.com/sanity-io/preview-url-secret)
 - [`@sanity/visual-editing`](https://www.sanity.io/docs/visual-editing)
 - [`astro-portabletext`](https://github.com/theisel/astro-portabletext) when body copy is Portable Text
@@ -140,12 +140,11 @@ If `astro:assets` fails to load Sharp's native bindings, externalize `sharp` in 
 ## Checklist
 
 - [ ] Site is server-rendered; not a static export
-- [ ] Viewer token is server-only and documented in `.env.example`
-- [ ] `schema:extract` + `typegen` run after the last schema or GROQ edit; generated files are not hand-edited
+- [ ] Preview token (`viewer`) and published token (`viewer-published`, if used) are server-only and documented in `.env.example`
+- [ ] TypeGen ran after the last schema or GROQ edit; `schema.json` and `sanity.types.ts` are committed and not hand-edited
 - [ ] Draft iframe shows unpublished content; a normal visit shows published only
 - [ ] Enable and disable both work from the hosted Studio (partitioned cookie cleared)
 - [ ] Studio can frame the site (`frame-ancestors`); draft HTML is not CDN-cached
 - [ ] Click-to-edit overlays land on the right field, including repeated images
 - [ ] Links, ids, titles, and meta are stega-clean
 - [ ] `<ClientRouter />` is off while preview is on
-- [ ] Sanity CORS includes the site origins **with credentials**
