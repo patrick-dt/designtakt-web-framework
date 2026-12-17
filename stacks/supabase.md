@@ -1,6 +1,6 @@
 # Supabase
 
-Rules and checklist for every project using Supabase for auth, database, or storage. Combinations add to this file: [astro-supabase.md](astro-supabase.md), [next-supabase.md](next-supabase.md).
+Rules and checklist for every project using Supabase for auth, database, or storage. Combinations add to this file: [next-supabase.md](next-supabase.md).
 
 > **Verified against:** `@supabase/supabase-js@2.120`, `@supabase/ssr@0.12`, checked 2026-12-17. Project on a newer version? Run the [version check](../README.md#version-check) first (`@supabase/ssr` is `0.x`: treat minor bumps as major).
 

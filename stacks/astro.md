@@ -1,6 +1,6 @@
 # Astro
 
-Rules and checklist for every Astro project, with or without a CMS. Combinations add to this file: [astro-sanity.md](astro-sanity.md), [astro-supabase.md](astro-supabase.md).
+Rules and checklist for every Astro project, with or without a CMS. Combinations add to this file: [astro-sanity.md](astro-sanity.md).
 
 > **Verified against:** `astro@7.5`, checked 2026-12-17. Project on a newer major? Run the [version check](../README.md#version-check) first.
 

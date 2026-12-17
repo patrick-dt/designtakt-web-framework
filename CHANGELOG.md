@@ -4,6 +4,10 @@ Every merged PR, newest first, grouped by merge date. Projects note the date the
 
 ## 2026-12-17
 
+### #8 Remove Astro + Supabase stack
+
+- Removed `stacks/astro-supabase.md` and its links in PRINCIPLES, README, `astro.md`, and `supabase.md`. Not a recurring stack. `supabase.md` and `next-supabase.md` stay.
+
 ### #7 SanityImage, Astro background dev server, Studio v7
 
 - **Astro + Sanity:** CMS images render through `<SanityImage>` from `@sanity/astro/image` (4.1+) with `sanityImageService()` registered; it handles crop, hotspot, dimensions, LQIP, and stega. `@sanity/image-url` is only for raw URLs (OG images, CSS backgrounds). Alt still comes from the asset.

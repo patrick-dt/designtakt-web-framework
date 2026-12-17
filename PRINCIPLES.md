@@ -20,7 +20,6 @@ Base files (`astro`, `next`, `sanity`, `supabase`) hold the rules and checklist 
 |-------|------|-------------------|
 | Astro only | [astro.md](stacks/astro.md) | [All projects](PRELAUNCH.md) → [Astro](stacks/astro.md#checklist) |
 | Astro + Sanity | [astro.md](stacks/astro.md), [sanity.md](stacks/sanity.md), [astro-sanity.md](stacks/astro-sanity.md) | [All projects](PRELAUNCH.md) → [Sanity](stacks/sanity.md#checklist) → [Astro](stacks/astro.md#checklist) → [Astro + Sanity](stacks/astro-sanity.md#checklist) |
-| Astro + Supabase | [astro.md](stacks/astro.md), [supabase.md](stacks/supabase.md), [astro-supabase.md](stacks/astro-supabase.md) | [All projects](PRELAUNCH.md) → [Supabase](stacks/supabase.md#checklist) → [Astro](stacks/astro.md#checklist) → [Astro + Supabase](stacks/astro-supabase.md#checklist) |
 | Next.js + Supabase | [next.md](stacks/next.md), [supabase.md](stacks/supabase.md), [next-supabase.md](stacks/next-supabase.md) | [All projects](PRELAUNCH.md) → [Supabase](stacks/supabase.md#checklist) → [Next.js](stacks/next.md#checklist) → [Next.js + Supabase](stacks/next-supabase.md#checklist) |
 
 Every stack file starts with a **Verified against** line. Before applying it, run the [version check](README.md#version-check).
