@@ -13,9 +13,9 @@ Single source of truth for shared build rules. Pre-launch checklist: [PRELAUNCH.
 | Stack | Addendum | Checklists to walk |
 |-------|----------|-------------------|
 | Astro only | [stacks/astro.md](stacks/astro.md) | [All projects](PRELAUNCH.md) → [Astro](stacks/astro.md) |
-| Astro + Sanity | [stacks/astro-sanity.md](stacks/astro-sanity.md) | [All projects](PRELAUNCH.md) → [CMS](stacks/cms.md) → [Sanity](stacks/sanity.md) → [Astro](stacks/astro.md) |
+| Astro + Sanity | [stacks/astro-sanity.md](stacks/astro-sanity.md) | [All projects](PRELAUNCH.md) → [Sanity](stacks/sanity.md) → [Astro](stacks/astro.md) |
 | Astro + Supabase | [stacks/astro-supabase.md](stacks/astro-supabase.md) | [All projects](PRELAUNCH.md) → [Supabase](stacks/supabase.md) → [Astro](stacks/astro.md) |
-| Next.js + Sanity | [stacks/next-sanity.md](stacks/next-sanity.md) | [All projects](PRELAUNCH.md) → [CMS](stacks/cms.md) → [Sanity](stacks/sanity.md) → [Next.js](stacks/next.md) |
+| Next.js + Sanity | [stacks/next-sanity.md](stacks/next-sanity.md) | [All projects](PRELAUNCH.md) → [Sanity](stacks/sanity.md) → [Next.js](stacks/next.md) |
 | Next.js + Supabase | [stacks/next-supabase.md](stacks/next-supabase.md) | [All projects](PRELAUNCH.md) → [Supabase](stacks/supabase.md) → [Next.js](stacks/next.md) |
 
 ---

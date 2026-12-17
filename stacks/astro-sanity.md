@@ -2,10 +2,10 @@
 
 Stack addendum for content-driven Astro sites with Sanity Studio.
 
-Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md). Walk **All projects** → **CMS** → **Sanity** → **Astro**.
+Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md](../PRELAUNCH.md). Walk **All projects** → **Sanity** → **Astro**.
 
 Astro-specific rules + checklist: [astro.md](astro.md).
-Sanity checklist: [sanity.md](sanity.md) (also walk [cms.md](cms.md)).
+Sanity checklist: [sanity.md](sanity.md).
 
 ---
 

@@ -26,7 +26,6 @@ flowchart TD
   core[PRINCIPLES.md shared core]
   prelaunch[PRELAUNCH.md]
   checklistAll[Checklist: All projects]
-  checklistCMS[Checklist: CMS]
   checklistSanity[Checklist: Sanity]
   checklistSupabase[Checklist: Supabase]
   checklistAstro[Checklist: Astro]
@@ -38,7 +37,6 @@ flowchart TD
   nextSupabase[stacks/next-supabase.md]
   core --> prelaunch
   prelaunch --> checklistAll
-  prelaunch --> checklistCMS
   prelaunch --> checklistSanity
   prelaunch --> checklistSupabase
   prelaunch --> checklistAstro
@@ -71,7 +69,7 @@ flowchart TD
 
 **References:** [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines). Deeper interaction and form UX detail; we adopt the parts that fit client/marketing sites.
 
-**[Pre-launch checklist](PRELAUNCH.md)** is layered: walk **All projects** every time, then only the technology sections for your stack (CMS, Sanity, Supabase, Astro, or Next.js).
+**[Pre-launch checklist](PRELAUNCH.md)** is layered: walk **All projects** every time, then only the technology sections for your stack (Sanity, Supabase, Astro, or Next.js).
 
 ## How to use
 
