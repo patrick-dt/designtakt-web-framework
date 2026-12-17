@@ -24,4 +24,3 @@ Supabase checklist: [supabase.md](supabase.md).
 ### Astro
 
 - Reuse [astro.md](astro.md) rules for components, `<Image>`, static-first.
-
