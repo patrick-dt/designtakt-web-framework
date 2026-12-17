@@ -1,0 +1,13 @@
+{
+  "config": {
+    "default": true,
+    // Prose and checklist items are written one per line; no hard wrap.
+    "MD013": false,
+    // README header uses HTML for the centered logo and badges.
+    "MD033": false,
+    // Tables are hand-aligned loosely; don't enforce pipe spacing.
+    "MD060": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules", ".cursor"]
+}
