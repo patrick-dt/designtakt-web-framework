@@ -7,9 +7,11 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 ## All projects
 
 ### Access
+
 - [ ] DNS access confirmed, or contact person informed / reachable
 
 ### Legal & Utility
+
 - [ ] Cookies / consent banner
 - [ ] Imprint
   - [ ] Link with UTM, e.g. `?utm_source=ClientName&utm_medium=referral&utm_campaign=imprint`
@@ -17,6 +19,7 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] 404 page
 
 ### Content & Assets
+
 - [ ] No placeholder / lorem / dummy links
 - [ ] No em dashes in user-facing copy
 - [ ] Final logos, images, copy, contact details
@@ -26,6 +29,7 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] [`theme-color`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta/name/theme-color) meta matches page background (mobile browser chrome)
 
 ### Forms
+
 - [ ] All fields work (required, validation, error states)
 - [ ] Success / error messaging
 - [ ] Submit delivers to correct destination
@@ -40,6 +44,7 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] Tested on mobile
 
 ### SEO
+
 - [ ] Image alt tags
 - [ ] Unique title + description per indexable page
 - [ ] [Open Graph](https://ogp.me/) image & settings
@@ -59,6 +64,7 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
   - [ ] No redirect chains
 
 ### Analytics
+
 - [ ] Tracking installed ([GA4](https://developers.google.com/analytics/devguides/collection/ga4) / [GTM](https://developers.google.com/tag-platform/tag-manager) / agreed tool)
 - [ ] Consent mode / cookie gate respects choice
 - [ ] Key events fire (form submit, CTA clicks, etc.)
@@ -66,12 +72,14 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] Test in debug / preview before go-live
 
 ### Google Search Console
+
 - [ ] Property verified ([Google Search Console](https://search.google.com/search-console/about))
 - [ ] Sitemap submitted
 - [ ] No critical coverage / indexing errors
 - [ ] Inspect key URLs (homepage + main landing pages)
 
 ### Performance
+
 - [ ] [LCP, CLS, INP](https://web.dev/vitals/) in acceptable range (mobile + desktop)
 - [ ] Images sized / compressed; lazy-load below fold
 - [ ] Fonts not blocking render (subset / `font-display`)
@@ -79,17 +87,20 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] Caching / CDN as agreed
 
 ### Links
+
 - [ ] Footer links
 - [ ] Menu links
 - [ ] Deadlink check passed
 
 ### Go-live
+
 - [ ] HTTPS live
 - [ ] Correct production domain (www vs non-www)
 - [ ] No staging URLs; no leftover `noindex`
 - [ ] Forms hit production endpoint (not test)
 
 ### A11y
+
 - [ ] Heading hierarchy
 - [ ] Skip link or equivalent landmark nav
 - [ ] Contrast check on key text / CTAs
@@ -97,6 +108,7 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] Icon-only buttons have accessible names
 
 ### Testing
+
 - [ ] Mobile
 - [ ] Tablet / mid width
 - [ ] Desktop
@@ -109,9 +121,9 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] No console errors on key pages
 
 ### Handoff
+
 - [ ] Webflow only: code fully embedded, or sandbox handed over
 - [ ] CMS only: handoff doc for editors
 - [ ] Client credentials / access documented
-
 
 Stack-specific checklists live in the stack addendum files.
