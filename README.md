@@ -33,15 +33,12 @@ flowchart TD
   end
   subgraph combo [Combinations: only what the pair adds]
     astroSanity[astro-sanity.md]
-    astroSupabase[astro-supabase.md]
     nextSupabase[next-supabase.md]
   end
   principles --> base
   prelaunch --> base
   astro --> astroSanity
   sanity --> astroSanity
-  astro --> astroSupabase
-  supabase --> astroSupabase
   next --> nextSupabase
   supabase --> nextSupabase
 ```
@@ -57,7 +54,6 @@ flowchart TD
 | [stacks/sanity.md](stacks/sanity.md) | Sanity rules + checklist |
 | [stacks/supabase.md](stacks/supabase.md) | Supabase rules + checklist |
 | [stacks/astro-sanity.md](stacks/astro-sanity.md) | Astro + Sanity: visual editing, TypeGen, preview |
-| [stacks/astro-supabase.md](stacks/astro-supabase.md) | Astro + Supabase: SSR auth |
 | [stacks/next-supabase.md](stacks/next-supabase.md) | Next.js + Supabase: SSR auth |
 | [CHANGELOG.md](CHANGELOG.md) | What changed, per PR |
 | [templates/](templates/) | Agent files to copy into client projects |
