@@ -38,8 +38,10 @@ Repeat after schema changes so Dashboard and Media Library stay in sync. `studio
 
 ### Images
 
-- Alt text lives on the media asset (`altText`), set once in the media library, reused everywhere.
-- The image input shows that asset alt. Validation fails when the asset has no alt. A per-field `alt` is only a legacy fallback: `coalesce(asset->altText, alt)` in GROQ.
+- Always install [`sanity-plugin-media`](https://www.sanity.io/plugins/sanity-plugin-media) (official, maintained by Sanity) and add `media()` to `plugins`. Not the Enterprise Media Library add-on.
+- Alt text is edited only in the media plugin, on the asset (`altText`). Set once, reused everywhere the image appears.
+- Image fields on documents get no `alt` field. The image input shows the asset alt read-only and points editors to Media to change it. Validation fails when the asset has no alt.
+- Query alt as `asset->altText`. When taking over a project with per-document alt, move it to the asset and delete the field.
 
 ### Editor tools
 
@@ -47,7 +49,6 @@ Repeat after schema changes so Dashboard and Media Library stay in sync. `studio
 - `defineLocations` lists where a document appears. Shared modules (settings, a logo bar, pricing) get a caution message that names the pages. Do not invent a single fake URL.
 - Hide Vision and Releases from non-administrators.
 - Add a Studio locale when editors do not work in English.
-- Use `sanity-plugin-media` for the media library.
 
 ---
 
@@ -60,13 +61,14 @@ Repeat after schema changes so Dashboard and Media Library stay in sync. `studio
 - [ ] CORS credentials on for site + Studio origins; no wildcard `*.vercel.app` with credentials
 - [ ] Preview / visual editing tested end-to-end
 - [ ] Published vs draft content verified on production
+- [ ] `sanity-plugin-media` installed; image fields have no document-level `alt`
 - [ ] Image alt is stored on the asset and blocks publish when missing
 - [ ] Singletons cannot be duplicated or deleted from the desk
 - [ ] Non-admins do not see Vision or Releases
 
 ## Resources
 
-- [`sanity-plugin-media`](https://www.sanity.io/plugins/sanity-plugin-media) – media browser
+- [`sanity-plugin-media`](https://www.sanity.io/plugins/sanity-plugin-media) – media browser; where alt text is edited
 - [`@sanity/code-input`](https://www.sanity.io/plugins/code-input) – code editor with syntax highlighting
 - [`sanity-astro`](https://www.sanity.io/plugins/sanity-astro) – official Astro integration
 - [Official Sanity plugins](https://www.sanity.io/exchange/type=plugins/by=sanity)
