@@ -51,6 +51,8 @@ Walk **All projects** on every launch. Then walk the stack sections that apply (
 - [ ] Canonical URLs
 - [ ] `robots.txt` + sitemap
 - [ ] No placeholder, draft, or test pages in the sitemap or index
+- [ ] Client asked for live and past campaign URLs (Google / Meta / LinkedIn Ads, newsletters, QR codes / print, partner links)
+- [ ] Top landing pages from analytics / Search Console covered by redirects
 - [ ] 301 redirects (Excel)
   - [ ] UTMs not passed through redirects
   - [ ] Google Ads redirects checked
