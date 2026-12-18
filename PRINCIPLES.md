@@ -4,7 +4,7 @@ Single source of truth for shared build rules.
 
 > **Verified against:** `tailwindcss@4.3`, `gsap@3.15`, checked 2026-12-17. Project on a newer major? Run the [version check](README.md#version-check) first.
 
-Pre-launch checklist: [PRELAUNCH.md](PRELAUNCH.md).
+Pre-launch checklist: [PRELAUNCH.md](PRELAUNCH.md). Formatting, linting, and commit hooks: [TOOLING.md](TOOLING.md).
 
 1. Follow **Dev Principles** while building.
 2. Read the [stack files](#stack-addenda) for your stack.
@@ -18,9 +18,9 @@ Base files (`astro`, `next`, `sanity`, `supabase`) hold the rules and checklist 
 
 | Stack | Read | Checklists to walk |
 |-------|------|-------------------|
-| Astro only | [astro.md](stacks/astro.md) | [All projects](PRELAUNCH.md) → [Astro](stacks/astro.md#checklist) |
-| Astro + Sanity | [astro.md](stacks/astro.md), [sanity.md](stacks/sanity.md), [astro-sanity.md](stacks/astro-sanity.md) | [All projects](PRELAUNCH.md) → [Sanity](stacks/sanity.md#checklist) → [Astro](stacks/astro.md#checklist) → [Astro + Sanity](stacks/astro-sanity.md#checklist) |
-| Next.js + Supabase | [next.md](stacks/next.md), [supabase.md](stacks/supabase.md), [next-supabase.md](stacks/next-supabase.md) | [All projects](PRELAUNCH.md) → [Supabase](stacks/supabase.md#checklist) → [Next.js](stacks/next.md#checklist) → [Next.js + Supabase](stacks/next-supabase.md#checklist) |
+| Astro only | [astro.md](stacks/astro.md) | [All projects](PRELAUNCH.md) → [Tooling](TOOLING.md#checklist) → [Astro](stacks/astro.md#checklist) |
+| Astro + Sanity | [astro.md](stacks/astro.md), [sanity.md](stacks/sanity.md), [astro-sanity.md](stacks/astro-sanity.md) | [All projects](PRELAUNCH.md) → [Tooling](TOOLING.md#checklist) → [Sanity](stacks/sanity.md#checklist) → [Astro](stacks/astro.md#checklist) → [Astro + Sanity](stacks/astro-sanity.md#checklist) |
+| Next.js + Supabase | [next.md](stacks/next.md), [supabase.md](stacks/supabase.md), [next-supabase.md](stacks/next-supabase.md) | [All projects](PRELAUNCH.md) → [Tooling](TOOLING.md#checklist) → [Supabase](stacks/supabase.md#checklist) → [Next.js](stacks/next.md#checklist) → [Next.js + Supabase](stacks/next-supabase.md#checklist) |
 
 Every stack file starts with a **Verified against** line. Before applying it, run the [version check](README.md#version-check).
 

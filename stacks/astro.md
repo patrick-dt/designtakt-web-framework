@@ -28,6 +28,23 @@ Shared rules: [PRINCIPLES.md](../PRINCIPLES.md). Shared checklist: [PRELAUNCH.md
 - Turn `<ClientRouter />` off on any route where another library owns history (e.g. Sanity preview, see [astro-sanity.md](astro-sanity.md#visual-editing-client)).
 - If `astro:assets` fails to load Sharp's native bindings, externalize `sharp` in Vite (`ssr.external` and `optimizeDeps.exclude`) for the server environments. Do not bundle it.
 
+### Tooling
+
+Shared setup: [TOOLING.md](../TOOLING.md). Astro adds the Astro Prettier plugin:
+
+```sh
+npm install --save-dev prettier-plugin-astro
+```
+
+In `.prettierrc.json`, list it before the Tailwind plugin (the Tailwind plugin must come last) and set the parser for `.astro` files:
+
+```json
+"plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
+"overrides": [{ "files": "*.astro", "options": { "parser": "astro" } }]
+```
+
+Keep the existing `*.md` override next to it.
+
 ---
 
 ## Checklist

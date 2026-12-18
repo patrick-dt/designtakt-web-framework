@@ -3,6 +3,7 @@
 <p align="center">
   <a href="PRINCIPLES.md">Principles</a> |
   <a href="PRELAUNCH.md">Pre-launch</a> |
+  <a href="TOOLING.md">Tooling</a> |
   <a href="stacks/astro.md">Astro</a> |
   <a href="stacks/next.md">Next.js</a> |
   <a href="stacks/sanity.md">Sanity</a> |
@@ -49,6 +50,7 @@ flowchart TD
 |------|---------|
 | [PRINCIPLES.md](PRINCIPLES.md) | Shared dev principles; which stack files to read |
 | [PRELAUNCH.md](PRELAUNCH.md) | Pre-launch checklist: All projects |
+| [TOOLING.md](TOOLING.md) | Formatting, linting, commit hooks, CI |
 | [stacks/astro.md](stacks/astro.md) | Astro rules + checklist |
 | [stacks/next.md](stacks/next.md) | Next.js rules + checklist |
 | [stacks/sanity.md](stacks/sanity.md) | Sanity rules + checklist |
@@ -56,7 +58,7 @@ flowchart TD
 | [stacks/astro-sanity.md](stacks/astro-sanity.md) | Astro + Sanity: visual editing, TypeGen, preview |
 | [stacks/next-supabase.md](stacks/next-supabase.md) | Next.js + Supabase: SSR auth |
 | [CHANGELOG.md](CHANGELOG.md) | What changed, per PR |
-| [templates/](templates/) | Agent files to copy into client projects |
+| [templates/](templates/) | Agent and tooling files to copy into client projects |
 
 **Shared dev principles** cover sizing, a11y, markup/layout, local preview (HMR on one `dev` server; agents must not spawn extras), interactions, CSS/Tailwind, and motion (CSS first, GSAP when needed).
 
@@ -65,10 +67,11 @@ flowchart TD
 ## How to use
 
 1. Open [PRINCIPLES.md](PRINCIPLES.md) for shared build rules.
-2. Find your stack in [Stack addenda](PRINCIPLES.md#stack-addenda): it lists the files to read and the checklists to walk.
-3. Run the [version check](#version-check) for every stack file you use.
-4. Before launch, walk [PRELAUNCH.md](PRELAUNCH.md) (**All projects**), then the stack checklists.
-5. Copy [templates/AGENTS.md](templates/AGENTS.md) into the project so agents follow the same steps. Note the [changelog](CHANGELOG.md) date you synced with.
+2. Set up formatting, linting, and commit hooks with [TOOLING.md](TOOLING.md).
+3. Find your stack in [Stack addenda](PRINCIPLES.md#stack-addenda): it lists the files to read and the checklists to walk.
+4. Run the [version check](#version-check) for every stack file you use.
+5. Before launch, walk [PRELAUNCH.md](PRELAUNCH.md) (**All projects**), then the stack checklists.
+6. Copy [templates/AGENTS.md](templates/AGENTS.md) into the project so agents follow the same steps. Note the [changelog](CHANGELOG.md) date you synced with.
 
 ## Version check
 

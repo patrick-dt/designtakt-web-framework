@@ -22,9 +22,10 @@ Docs-only repo: shared web principles, a pre-launch checklist, and stack files. 
 - Put a rule in the narrowest file that owns it, and link to it from elsewhere. Never copy it.
 - A new stack file needs a row in [PRINCIPLES.md](PRINCIPLES.md#stack-addenda) and in the README file table.
 - [templates/](templates/) mirror rules from PRINCIPLES in agent format. When you change such a rule, update the template too.
+- [templates/tooling/](templates/tooling/) holds the config files described in [TOOLING.md](TOOLING.md). Change both together.
 
 ## Versions
 
-- Every stack file and PRINCIPLES.md start with a **Verified against** line.
+- Every stack file, PRINCIPLES.md, and TOOLING.md start with a **Verified against** line.
 - When you change a file, check the touched rules against the current official docs and the latest package versions (`npm view <package> version`). Then update the versions and date in that line.
 - Only bump the line for what you actually checked. If you could not verify a rule, say so in the PR.
