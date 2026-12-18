@@ -1,0 +1,7 @@
+dist
+build
+.astro
+.next
+.vercel
+node_modules
+package-lock.json

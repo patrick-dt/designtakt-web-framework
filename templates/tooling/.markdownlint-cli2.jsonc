@@ -1,0 +1,16 @@
+{
+  // https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+  "config": {
+    "default": true,
+    // Prose is one sentence per line; no hard wrap.
+    "MD013": false,
+    // Markdown content may embed HTML (badges, iframes).
+    "MD033": false,
+    // A file does not need to start with a top-level heading.
+    "MD041": false,
+    // Repeated headings are fine under different parents.
+    "MD024": { "siblings_only": true },
+  },
+  // CLAUDE.md is a one-line import of AGENTS.md, not a document.
+  "ignores": ["node_modules", "dist", ".astro", ".next", "CLAUDE.md"],
+}

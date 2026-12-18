@@ -2,6 +2,15 @@
 
 Every merged PR, newest first, grouped by merge date. Projects note the date they last synced with; on the next sync, read everything above it.
 
+## 2026-12-18
+
+### #9 Shared tooling: prek, Prettier, markdownlint, Lint workflow
+
+- New [TOOLING.md](TOOLING.md): hooks every project runs, one-time setup, rules (npm only, no `--no-verify`), and a checklist. Walked after PRELAUNCH in [Stack addenda](PRINCIPLES.md#stack-addenda).
+- New [templates/tooling/](templates/tooling/) to copy into projects: `.pre-commit-config.yaml` (built-in hooks, gitleaks, markdownlint-cli2, editorconfig-checker, Prettier), `.editorconfig`, `.prettierrc.json` with Tailwind class sorting, `.prettierignore`, `.markdownlint-cli2.jsonc`, and a GitHub Actions `Lint` workflow that runs the same hooks.
+- **Astro:** new Tooling section for `prettier-plugin-astro`.
+- **templates/AGENTS.md:** use npm; run `prek run --all-files` before committing.
+
 ## 2026-12-17
 
 ### #8 Remove Astro + Supabase stack
